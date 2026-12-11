@@ -18,7 +18,7 @@ as well as converting the intermediate representation Instruction structures to 
 #define C0 0b10000          // RS field for some COP0 instructions
 #define MFMC0 0b01011
 
-#define INSTRUCTION_COUNT 85
+#define INSTRUCTION_COUNT 87
 #define INSTRUCTION_TABLE_SIZE 256 // SHOULD BE DECENTLY LARGER THAN INSTRUCTION COUNT
 
 static const InstrDesc instr_table[INSTRUCTION_COUNT] = {
@@ -114,6 +114,8 @@ static const InstrDesc instr_table[INSTRUCTION_COUNT] = {
 
     // SPECIAL2 encoding
     {"mul",     3, SPECIAL2, {RD, RS, RT},  {}, 0b10},
+    {"clz",     2, SPECIAL2, {RD, RS},      {}, 0b100000},
+    {"clo",     2, SPECIAL2, {RD, RS},      {}, 0b100001},
 
     // SPECIAL3 encoding
     {"ext",     4, SPECIAL3, {RT, RS, SHAMT, RDIMM}, {}, 0},
